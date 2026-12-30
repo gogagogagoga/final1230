@@ -1,0 +1,129 @@
+/* ==========================================================
+   theme.css —— 全站統一配色（只追加，不刪除原本任何 CSS）
+   想換色：只要改下面這 8 個顏色變數即可，全站一起更新。
+   ========================================================== */
+:root{
+  --c-earth:#B5522D;   /* 紅土紅：標題、強調 */
+  --c-orange:#E8913A;  /* 夕陽橘：按鈕、底線、重點 */
+  --c-green:#3E6B48;   /* 綠色：副標題 */
+  --c-blue:#1F3A5F;    /* 夜景藍：導覽列、頁尾 */
+  --c-cream:#FAF6EF;   /* 米白：頁面底色 */
+  --c-sand:#F1E6D6;    /* 淺沙：區塊底色 */
+  --c-text:#2B2A28;    /* 內文深色 */
+  --c-card:#FFFDF9;    /* 卡片底色 */
+  /* 讓先前新增特效使用同一組顏色 */
+  --fx-gold:#E8913A;--fx-pink:#B5522D;--fx-green:#3E6B48;--fx-navy:#1F3A5F;
+}
+
+/* ===== 頁面底色與文字 ===== */
+body{background-color:var(--c-cream);color:var(--c-text);
+  background-image:radial-gradient(circle at 12% 0%,rgba(232,145,58,.13),transparent 40%),radial-gradient(circle at 92% 18%,rgba(62,107,72,.10),transparent 38%)}
+::selection{background:var(--c-orange);color:#fff}
+html{scrollbar-color:var(--c-orange) var(--c-blue)}
+::-webkit-scrollbar-track{background:var(--c-blue)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--c-orange),var(--c-earth));border-color:var(--c-blue)}
+
+/* ===== 導覽列 ===== */
+.container-fluid .container .navbar.navbar-expand-lg.navbar-light.bg-light{background-image:none!important;background-color:var(--c-blue)!important}
+.navbar-nav.me-auto .nav-item .nav-link{color:var(--c-sand)!important}
+.navbar-nav.me-auto .nav-item .nav-link:hover,.navbar-nav.me-auto .nav-item.show .nav-link{color:var(--c-orange)!important}
+.navbar .dropdown-menu{background-color:#17304f!important;border:1px solid var(--c-orange)!important}
+.navbar .dropdown-item{color:var(--c-sand)!important}
+.navbar .dropdown-item:hover,.navbar .dropdown-item:focus,.navbar .dropdown-item:active{background-color:#2a4b78!important;color:var(--c-orange)!important}
+.navbar img:hover{filter:drop-shadow(0 0 6px rgba(232,145,58,.8))}
+
+/* ===== 標題與文字 ===== */
+.container-fluid h1>span,.container-fluid h1 span[style]{color:var(--c-earth)!important}
+p>span[style*="8879c7" i]{color:var(--c-green)!important;font-weight:500}
+p>span[style*="c86133" i]{color:var(--c-earth)!important;font-weight:700}
+p>span[style*="3e9c72" i]{color:var(--c-text)!important}
+.accordion-body,.col-xxl-10{color:var(--c-text)}
+.col-xxl-2 h5{color:var(--c-earth);font-weight:700}
+
+/* ===== 色塊區（圖文列、卡片列）統一為淺沙色 ===== */
+.container .row .row:has(>.col-xxl-2),.container .row .row:has(>[class*="col-"]>.card){
+  background-color:var(--c-sand)!important;color:var(--c-text)!important;border-radius:20px;padding:18px 22px!important;box-shadow:inset 0 0 0 1px rgba(181,82,45,.12)}
+.container .row .row:has(>.col-xxl-2) .col-xxl-10{color:var(--c-text)!important}
+
+.container .row .row:has(>[class*="col-"]>.card){margin-left:0!important;margin-right:0!important}
+
+/* ===== 卡片 ===== */
+.container-fluid .card{background-color:var(--c-card)!important;color:var(--c-text)!important;border:1px solid rgba(181,82,45,.18)}
+.container-fluid .card:hover{background-color:#FFF1DF!important;color:var(--c-text)!important}
+.card-title,.card-title span,.card .card-title span[style]{color:var(--c-earth)!important}
+.card-text,.card-text span,.card .card-text span[style]{color:#3b362f!important}
+.card::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(232,145,58,.22),transparent 62%)}
+
+/* ===== 按鈕 ===== */
+.btn-primary,.card.col-md-4.col-xxl-12 .card-body .btn.btn-primary{background-color:var(--c-earth)!important;border-color:var(--c-earth)!important;color:var(--c-cream)!important}
+.btn-primary:hover,.btn-primary:focus,.btn-primary:active{background-color:var(--c-orange)!important;border-color:var(--c-orange)!important;color:var(--c-blue)!important;box-shadow:0 6px 16px rgba(181,82,45,.35)}
+
+/* ===== 摺疊選單 ===== */
+.accordion-item{background-color:var(--c-card);border-color:rgba(181,82,45,.25)}
+.accordion-button{background-color:var(--c-sand);color:var(--c-blue)}
+.accordion-button:not(.collapsed){background-color:#F7DDBF;color:var(--c-earth);box-shadow:inset 4px 0 0 var(--c-orange)}
+.accordion-button:focus{border-color:var(--c-orange);box-shadow:0 0 0 .25rem rgba(232,145,58,.3)}
+.accordion-body{background-color:var(--c-card)}
+
+/* ===== 頁尾 ===== */
+.container .row footer{background-color:var(--c-blue)!important;color:var(--c-sand)!important}
+
+/* ===== 先前新增特效的配色 ===== */
+.fx-crumb{color:#7a6f63}
+.fx-crumb a{color:var(--c-earth)}
+.fx-crumb a:hover{color:var(--c-orange);border-bottom-color:var(--c-orange)}
+.fx-crumb b{color:var(--c-blue)}
+.fx-crumb .fx-time{background:rgba(232,145,58,.18);color:#8a4a17}
+.fx-stats{background:linear-gradient(120deg,var(--c-blue),#2d5a5a 55%,var(--c-earth))}
+.fx-stats strong{color:#F6C98E}
+.fx-pager a{border-color:var(--c-orange);background:var(--c-card);color:var(--c-blue)}
+.fx-pager a:hover{background:var(--c-blue);color:#F6C98E}
+#fxTools button{border-color:var(--c-orange);background:var(--c-blue);color:var(--c-sand)}
+#fxTools button:hover{background:var(--c-orange);color:var(--c-blue)}
+#fxProgress{box-shadow:0 0 8px rgba(232,145,58,.6)}
+#fxSearch .fx-panel{background:#15293f;border-color:var(--c-orange)}
+#fxSearch input{border-bottom-color:#2f4a6b}
+#fxSearch li a:hover,#fxSearch li a.fx-on{background:#223c5c}
+#fxSearch li b{color:#F6C98E}
+#fxSearch li em{background:var(--c-orange);color:var(--c-blue)}
+#fxSearch mark{background:var(--c-orange);color:var(--c-blue)}
+.rounded-circle:hover{box-shadow:0 0 0 5px var(--c-orange),0 10px 24px rgba(0,0,0,.3)}
+
+/* ===== 夜間模式配色（沿用同一色系的深色版） ===== */
+html.fx-dark body{background-color:#121c2c;color:#EADFCF;background-image:radial-gradient(circle at 12% 0%,rgba(232,145,58,.14),transparent 42%)}
+html.fx-dark .container-fluid h1>span,html.fx-dark .container-fluid h1 span[style]{color:var(--c-orange)!important}
+html.fx-dark p>span[style*="8879c7" i]{color:#9BD3A8!important}
+html.fx-dark p>span[style*="c86133" i]{color:#F0A06A!important}
+html.fx-dark p>span[style*="3e9c72" i]{color:#E6DCCD!important}
+html.fx-dark .col-xxl-2 h5{color:#F0A06A}
+html.fx-dark .accordion-body,html.fx-dark .col-xxl-10{color:#E6DCCD}
+html.fx-dark .container .row .row:has(>.col-xxl-2),html.fx-dark .container .row .row:has(>[class*="col-"]>.card){background-color:#1b2b44!important;color:#E6DCCD!important;box-shadow:inset 0 0 0 1px rgba(232,145,58,.18)}
+html.fx-dark .container .row .row:has(>.col-xxl-2) .col-xxl-10{color:#E6DCCD!important}
+html.fx-dark .container-fluid .card{background-color:#22354f!important;color:#EADFCF!important;border-color:rgba(232,145,58,.25)}
+html.fx-dark .container-fluid .card:hover{background-color:#2a4163!important;color:#EADFCF!important}
+html.fx-dark .card-title,html.fx-dark .card-title span,html.fx-dark .card .card-title span[style]{color:var(--c-orange)!important}
+html.fx-dark .card-text,html.fx-dark .card-text span,html.fx-dark .card .card-text span[style]{color:#E6DCCD!important}
+html.fx-dark .btn-primary,html.fx-dark .card.col-md-4.col-xxl-12 .card-body .btn.btn-primary{background-color:var(--c-orange)!important;border-color:var(--c-orange)!important;color:var(--c-blue)!important}
+html.fx-dark .btn-primary:hover{background-color:#F6C98E!important;border-color:#F6C98E!important}
+html.fx-dark .accordion-item{background:#1b2b44;border-color:#33496b}
+html.fx-dark .accordion-button{background:#1b2b44;color:#EADFCF}
+html.fx-dark .accordion-button:not(.collapsed){background:#2a4163;color:var(--c-orange);box-shadow:inset 4px 0 0 var(--c-orange)}
+html.fx-dark .accordion-body{background:#1b2b44;color:#E6DCCD}
+html.fx-dark .fx-crumb{color:#9fb0c6}
+html.fx-dark .fx-crumb a{color:#F6C98E}
+html.fx-dark .fx-crumb b{color:#EADFCF}
+html.fx-dark .fx-crumb .fx-time{background:rgba(232,145,58,.2);color:#F6C98E}
+html.fx-dark .fx-pager a{background:#1b2b44;color:#EADFCF;border-color:var(--c-orange)}
+html.fx-dark .fx-pager a:hover{background:var(--c-orange);color:var(--c-blue)}
+
+/* ===== 列印時回到白底黑字 ===== */
+@media print{
+  body{background-image:none!important;background-color:#fff!important}
+  .container-fluid h1>span{color:#000!important}
+}
+
+/* ===== 導覽列在較窄螢幕時縮小間距，盡量維持同一行 ===== */
+@media (min-width:992px) and (max-width:1399.98px){
+  .navbar-nav .nav-link{font-size:.8rem;padding-left:.2rem;padding-right:.2rem}
+  .navbar>img{width:150px;height:auto}
+}

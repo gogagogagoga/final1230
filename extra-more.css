@@ -1,0 +1,70 @@
+/* extra-more.css —— 搭配 js/extra-more.js，以及版面細節美化 */
+.fx-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px;padding:0;flex:0 0 100%}
+.fx-actions button,.fx-pass-favs a{border:1px solid rgba(181,82,45,.35);border-radius:30px;padding:5px 16px;background:var(--c-card,#FFFDF9);color:var(--c-text,#2B2A28);font-size:.9rem;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.fx-actions button:hover,.fx-pass-favs a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(181,82,45,.2)}
+.fx-actions .fx-fav[aria-pressed="true"],.fx-actions .fx-play{background:var(--c-earth,#B5522D);color:#fff}
+.fx-hello{display:flex;flex-direction:column;align-items:center;gap:4px;margin:28px auto 8px;flex:0 0 100%;text-align:center}
+.fx-hello b{font-size:1.8rem;color:var(--c-earth,#B5522D);letter-spacing:.1em}
+.fx-pass-favs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(181,82,45,.35)}
+.fx-pass-favs b{flex:0 0 100%}
+
+.fx-game{border:0;border-radius:22px;padding:24px 18px;width:min(640px,94vw);text-align:center;background:var(--c-card,#FFFDF9);color:var(--c-text,#2B2A28)}
+.fx-game::backdrop{background:rgba(15,25,40,.7)}
+.fx-game h2{font-size:1.5rem;font-weight:800;color:var(--c-earth,#B5522D)}
+.fx-game-close{position:absolute;top:10px;right:14px;border:0;background:none;color:inherit;font-size:1.2rem;cursor:pointer}
+.fx-game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fx-game-grid button{aspect-ratio:1;border:2px solid var(--c-orange,#E8913A);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:var(--c-blue,#1F3A5F) url(../images/favicon.svg) center/45% no-repeat}
+.fx-game-grid img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}
+.fx-game-grid button.up img{opacity:1;transform:none}
+
+/* 版面細節 */
+.card{border-radius:16px!important;overflow:hidden}
+.accordion-item{border-radius:14px!important;overflow:hidden;margin-bottom:10px;box-shadow:0 3px 12px rgba(31,58,95,.08)}
+.accordion-item .accordion-body p{line-height:1.95}
+.fx-stats{gap:14px}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .5s}
+.btn:hover::after{left:130%}
+html.fx-dark .fx-actions button:not(.fx-play):not([aria-pressed="true"]),html.fx-dark .fx-pass-favs a,html.fx-dark .fx-game{background:#22354f;color:#EADFCF}
+html.fx-dark .fx-hello b,html.fx-dark .fx-game h2{color:var(--c-orange,#E8913A)}
+@media print{.fx-actions,.fx-hello,.fx-game{display:none!important}}
+
+/* 單元專屬色（只套用在麵包屑下方的目錄列與上下頁框線） */
+html[data-unit="0"]{--unit:#B5522D}html[data-unit="1"]{--unit:#8A5A2B}html[data-unit="2"]{--unit:#3E6B48}
+html[data-unit="3"]{--unit:#2F6F8F}html[data-unit="4"]{--unit:#7A4E8C}html[data-unit="5"]{--unit:#C0672A}
+html[data-unit="6"]{--unit:#2F7A6F}html[data-unit="7"]{--unit:#3F5F9F}html[data-unit="8"]{--unit:#A0455A}
+html[data-unit] .fx-actions{border-left:5px solid var(--unit);padding-left:10px}
+html[data-unit] .fx-actions .fx-toc{border-color:var(--unit)}
+html[data-unit] .fx-pager a{border-color:var(--unit)!important}
+html[data-unit] .accordion-button:not(.collapsed){box-shadow:inset 4px 0 0 var(--unit)!important}
+
+.fx-today{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin:10px 12px 14px;padding:12px 22px;border-radius:40px;text-decoration:none;color:var(--c-text,#2B2A28);background:var(--c-card,#FFFDF9);border:1px solid rgba(232,145,58,.5);box-shadow:0 6px 18px rgba(232,145,58,.18);transition:transform .2s}
+.fx-today:hover{transform:translateY(-3px);color:inherit}
+.fx-today em{font-style:normal;font-size:.8rem;padding:2px 12px;border-radius:20px;background:var(--c-earth,#B5522D);color:#fff}
+.fx-today b{color:var(--c-earth,#B5522D)}
+html.fx-dark .fx-today{background:#22354f;color:#EADFCF}html.fx-dark .fx-today b{color:var(--c-orange,#E8913A)}
+
+.fx-slides{border:0;border-radius:18px;padding:44px 16px 16px;width:min(900px,95vw);text-align:center;background:#111b2b;color:#F1E6D6}
+.fx-slides::backdrop{background:rgba(5,10,20,.85)}
+.fx-slides img{width:100%;height:min(65vh,560px);object-fit:contain}
+.fx-slides img.in{animation:fxShow .7s ease both}
+@keyframes fxShow{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.fx-slides-pause{border:1px solid var(--c-orange,#E8913A);border-radius:30px;background:none;color:inherit;padding:6px 20px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.fx-slides img.in{animation:none}}
+@media print{.fx-today,.fx-slides{display:none!important}}
+
+/* 輪播指示條不顯示清單編號 */
+.carousel-indicators li{list-style:none}
+
+/* 輪播限制高度，首屏就能看到內文；想調整改 60vh 這個數字 */
+.carousel-inner>.carousel-item>img{width:100%;height:clamp(220px,60vh,560px);object-fit:cover}
+@media (max-width:575px){.carousel-inner>.carousel-item>img{height:250px}}
+
+/* 景點地圖 */
+.fx-map{flex:0 0 100%;max-width:100%;margin:30px 0 8px;padding:0 12px}
+.fx-map h2{font-size:1.7rem;font-weight:800;color:var(--c-earth,#B5522D)}
+.fx-map iframe{display:block;width:100%;height:380px;border:0;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.14);margin-bottom:8px}
+.fx-map a{color:var(--c-earth,#B5522D);font-weight:700}
+html.fx-dark .fx-map h2,html.fx-dark .fx-map a{color:var(--c-orange,#E8913A)}
+@media (max-width:575px){.fx-map iframe{height:280px}}
+@media print{.fx-map{display:none!important}}

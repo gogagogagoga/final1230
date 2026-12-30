@@ -1,0 +1,81 @@
+/* ==========================================================
+   effects-pro.css —— 第三批美編與功能（只追加，不改動原有 CSS）
+   ========================================================== */
+/* 開場畫面 */
+#fxSplash{position:fixed;inset:0;z-index:5000;background:var(--c-blue,#1F3A5F);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  transition:opacity .7s ease,visibility .7s}
+#fxSplash.fx-hide{opacity:0;visibility:hidden}
+#fxSplash img{width:min(300px,70vw);animation:fxPop .9s ease both}
+#fxSplash p{margin:0;color:var(--c-sand,#F1E6D6);letter-spacing:.5em;font-size:1rem;animation:fxUp 1s .3s ease both}
+#fxSplash i{display:block;width:120px;height:3px;background:linear-gradient(90deg,transparent,var(--c-orange,#E8913A),transparent);animation:fxBar 1.1s ease both}
+@keyframes fxPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes fxBar{from{width:0}to{width:120px}}
+
+/* 換頁過場 */
+#fxCurtain{position:fixed;inset:0;z-index:4900;background:var(--c-cream,#FAF6EF);opacity:0;pointer-events:none;transition:opacity .25s ease}
+#fxCurtain.fx-on{opacity:1;pointer-events:auto}
+html.fx-dark #fxCurtain{background:#121c2c}
+
+/* 副標題：左側色條 */
+p:has(>span[style*="8879c7" i]){border-left:5px solid var(--c-orange,#E8913A);padding:4px 0 4px 14px;margin:6px 0 4px;background:linear-gradient(90deg,rgba(232,145,58,.10),transparent 60%);border-radius:0 8px 8px 0}
+
+/* 頁尾質感 */
+.container .row footer{border-top:4px solid var(--c-orange,#E8913A);border-radius:0 0 14px 14px;box-shadow:0 -8px 24px rgba(31,58,95,.12)}
+
+/* 燈箱：上一張／下一張 */
+#fxLightbox button{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:2px solid var(--c-orange,#E8913A);
+  background:rgba(31,58,95,.85);color:#fff;font-size:30px;line-height:1;cursor:pointer;transition:background-color .25s,transform .25s}
+#fxLightbox button:hover{background:var(--c-orange,#E8913A);transform:translateY(-50%) scale(1.1)}
+#fxLightbox .fx-lb-prev{left:22px}#fxLightbox .fx-lb-next{right:22px}
+#fxLightbox .fx-lb-count{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;letter-spacing:.2em;font-size:.95rem;text-shadow:0 1px 6px #000}
+
+/* 首頁：探索林口 */
+.fx-explore{flex:0 0 100%;max-width:100%;margin:34px 0 10px}
+.fx-explore h2{font-size:1.9rem;color:var(--c-earth,#B5522D);font-weight:800;letter-spacing:.08em;margin:0 0 4px}
+.fx-explore h2+p{color:#6b6257;margin:0 0 18px}
+.fx-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.fx-tiles a{position:relative;display:block;padding:20px 20px 18px;border-radius:18px;text-decoration:none;color:var(--c-text,#2B2A28);overflow:hidden;
+  background:var(--c-card,#FFFDF9);border:1px solid rgba(181,82,45,.2);box-shadow:0 3px 10px rgba(0,0,0,.08);
+  transition:transform .3s ease,box-shadow .3s ease,background-color .3s ease}
+.fx-tiles a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--c-orange,#E8913A),var(--c-earth,#B5522D))}
+.fx-tiles a:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(181,82,45,.25);background:#FFF1DF}
+.fx-tiles i{display:block;font-style:normal;font-size:2.2rem;line-height:1;margin-bottom:10px;transition:transform .35s ease}
+.fx-tiles a:hover i{transform:scale(1.2) rotate(-6deg)}
+.fx-tiles b{display:block;font-size:1.15rem;color:var(--c-earth,#B5522D)}
+.fx-tiles small{display:block;margin-top:4px;color:#6b6257;font-size:.88rem;line-height:1.5}
+html.fx-dark .fx-tiles a{background:#22354f;color:#EADFCF;border-color:rgba(232,145,58,.25)}
+html.fx-dark .fx-tiles a:hover{background:#2a4163}
+html.fx-dark .fx-tiles b,html.fx-dark .fx-explore h2{color:var(--c-orange,#E8913A)}
+html.fx-dark .fx-tiles small,html.fx-dark .fx-explore h2+p{color:#b8c3d3}
+
+/* 歷史頁：林口大事記時間軸 */
+.fx-timeline{flex:0 0 100%;max-width:100%;margin:34px 0 8px}
+.fx-timeline h2{font-size:1.9rem;color:var(--c-earth,#B5522D);font-weight:800;letter-spacing:.08em;margin:0 0 20px;text-align:center}
+.fx-tl{position:relative;list-style:none;margin:0;padding:0}
+.fx-tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(var(--c-orange,#E8913A),var(--c-earth,#B5522D))}
+.fx-tl li{position:relative;width:50%;box-sizing:border-box;padding:0 38px 24px 0;text-align:right}
+.fx-tl li:nth-child(even){margin-left:50%;padding:0 0 24px 38px;text-align:left}
+.fx-tl li::before{content:"";position:absolute;top:14px;right:-10px;width:20px;height:20px;border-radius:50%;background:var(--c-cream,#FAF6EF);border:5px solid var(--c-orange,#E8913A);box-shadow:0 0 0 4px rgba(232,145,58,.25)}
+.fx-tl li:nth-child(even)::before{right:auto;left:-10px}
+.fx-tl div{display:inline-block;max-width:100%;text-align:left;background:var(--c-card,#FFFDF9);border:1px solid rgba(181,82,45,.22);border-radius:14px;padding:12px 18px;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:transform .3s,box-shadow .3s}
+.fx-tl div:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(181,82,45,.22)}
+.fx-tl time{display:block;font-weight:800;color:var(--c-earth,#B5522D);font-size:1.05rem;letter-spacing:.05em}
+.fx-tl span{display:block;color:var(--c-text,#2B2A28);line-height:1.7}
+html.fx-dark .fx-tl div{background:#22354f;border-color:rgba(232,145,58,.25)}
+html.fx-dark .fx-tl span{color:#E6DCCD}
+html.fx-dark .fx-tl time,html.fx-dark .fx-timeline h2{color:var(--c-orange,#E8913A)}
+html.fx-dark .fx-tl li::before{background:#121c2c}
+@media(max-width:768px){
+  .fx-tl::before{left:14px}
+  .fx-tl li,.fx-tl li:nth-child(even){width:100%;margin-left:0;padding:0 0 22px 44px;text-align:left}
+  .fx-tl li::before,.fx-tl li:nth-child(even)::before{left:4px;right:auto}
+}
+
+/* 手機版細修 */
+@media(max-width:576px){
+  #fxTools{right:10px;bottom:10px;gap:8px}
+  #fxTools button{width:40px;height:40px;font-size:16px}
+  .container-fluid h1{font-size:2.1rem}
+  .fx-stats strong{font-size:1.9rem}
+}
+@media print{#fxSplash,#fxCurtain,.fx-explore,.fx-timeline{display:none!important}}

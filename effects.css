@@ -1,0 +1,99 @@
+/* ==========================================================
+   effects.css —— 新增的視覺特效與互動樣式
+   只「追加」樣式，不修改、不刪除原本任何 CSS。
+   若要關閉全部特效，把各頁 <head> 中的 effects.css 連結拿掉即可。
+   ========================================================== */
+:root{--fx-gold:#A89048;--fx-pink:#F96DD6;--fx-green:#69DB99;--fx-navy:#0A2733}
+html{scroll-behavior:smooth}
+
+/* 1. 頁面載入淡入 */
+body{animation:fxPage .7s ease-out both}
+@keyframes fxPage{from{opacity:0}to{opacity:1}}
+
+/* 2. 頂部閱讀進度條 */
+#fxProgress{position:fixed;top:0;left:0;height:4px;width:0;z-index:2000;
+  background:linear-gradient(90deg,var(--fx-gold),var(--fx-pink),var(--fx-green));
+  box-shadow:0 0 8px rgba(249,109,214,.6);transition:width .1s linear}
+
+/* 3. 導覽列：捲動陰影、連結底線滑入、選單淡入、logo 放大 */
+.navbar{transition:box-shadow .3s ease}
+.navbar.fx-scrolled{box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.navbar-nav>.nav-item>.nav-link{position:relative}
+.navbar-nav>.nav-item>.nav-link::before{content:"";position:absolute;left:.3rem;right:.3rem;bottom:3px;height:2px;
+  background:linear-gradient(90deg,var(--fx-gold),var(--fx-pink));transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.navbar-nav>.nav-item>.nav-link:hover::before,.navbar-nav>.nav-item.show>.nav-link::before{transform:scaleX(1)}
+.dropdown-menu.show{animation:fxDrop .25s ease-out}
+@keyframes fxDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.navbar img{transition:transform .3s ease,filter .3s ease}
+.navbar img:hover{transform:scale(1.06);filter:drop-shadow(0 0 6px rgba(168,144,72,.8))}
+
+/* 4. 輪播：圖片緩慢放大（Ken Burns）與說明文字上浮 */
+.carousel-item.active>img{animation:fxKen 9s ease-out both}
+@keyframes fxKen{from{transform:scale(1)}to{transform:scale(1.08)}}
+.carousel-item.active .carousel-caption{animation:fxUp 1s .3s ease-out both}
+@keyframes fxUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.carousel-control-prev-icon,.carousel-control-next-icon{transition:transform .25s ease}
+.carousel-control-prev:hover .carousel-control-prev-icon,.carousel-control-next:hover .carousel-control-next-icon{transform:scale(1.3)}
+
+/* 5. 標題底線動畫 */
+.container-fluid h1>span{background:linear-gradient(90deg,var(--fx-gold),var(--fx-pink)) no-repeat 0 100%/0 4px;
+  padding-bottom:6px;animation:fxLine 1.1s .35s ease-out forwards}
+@keyframes fxLine{to{background-size:100% 4px}}
+
+/* 6. 卡片：圖片放大、陰影、按鈕光暈 */
+.card{overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.card:hover{box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.card-img-top{transition:transform .6s ease,filter .6s ease}
+.card:hover .card-img-top{transform:scale(1.08);filter:brightness(1.05)}
+.btn-primary{transition:transform .2s ease,box-shadow .2s ease}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(91,27,123,.35)}
+
+/* 7. 圓形圖片與一般圖片 */
+.rounded-circle{transition:transform .4s ease,box-shadow .4s ease}
+.rounded-circle:hover{transform:scale(1.06);box-shadow:0 0 0 5px var(--fx-gold),0 10px 24px rgba(0,0,0,.3)}
+.img-fluid:not(.rounded-circle){transition:transform .4s ease,box-shadow .4s ease;border-radius:8px}
+.img-fluid:not(.rounded-circle):hover{transform:scale(1.03);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.card-img-top,.rounded-circle,.img-fluid{cursor:zoom-in}
+
+/* 8. 圖文列（圓形圖＋文字）：滑過時浮起 */
+.row:has(>.col-xxl-2){transition:transform .3s ease,box-shadow .3s ease}
+.row:has(>.col-xxl-2):hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+
+/* 9. 摺疊選單 */
+.accordion-item{transition:box-shadow .3s ease,transform .3s ease}
+.accordion-item:hover{box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.accordion-button{transition:background-color .3s ease,color .3s ease,padding-left .3s ease}
+.accordion-button:hover{padding-left:1.6rem}
+.accordion-collapse.show .accordion-body{animation:fxUp .5s ease-out both}
+
+/* 10. 捲動顯示（由 effects.js 加上 fx-reveal / fx-in） */
+.fx-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fx-reveal.fx-in{opacity:1;transform:none}
+.fx-reveal.fx-done{transition:none}
+
+/* 11. 右下角工具：回到頂端、字級切換 */
+#fxTools{position:fixed;right:18px;bottom:18px;z-index:1900;display:flex;flex-direction:column;gap:10px;align-items:center}
+#fxTools button{width:46px;height:46px;border-radius:50%;border:2px solid var(--fx-gold);background:var(--fx-navy);color:var(--fx-gold);
+  font-size:18px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);
+  transition:transform .25s ease,background-color .25s ease,color .25s ease,opacity .3s ease}
+#fxTools button:hover{background:var(--fx-gold);color:var(--fx-navy);transform:translateY(-3px)}
+#fxTop{opacity:0;pointer-events:none}
+#fxTop.fx-show{opacity:1;pointer-events:auto}
+
+/* 12. 圖片放大檢視（Lightbox） */
+#fxLightbox{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;cursor:zoom-out}
+#fxLightbox.fx-open{opacity:1;pointer-events:auto}
+#fxLightbox img{max-width:92vw;max-height:90vh;border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.7);transform:scale(.92);transition:transform .3s ease}
+#fxLightbox.fx-open img{transform:scale(1)}
+#fxLightbox span{position:absolute;top:14px;right:22px;color:#fff;font-size:38px;line-height:1}
+
+/* 13. 頁尾 */
+footer{transition:letter-spacing .4s ease}
+footer:hover{letter-spacing:.04em}
+
+/* 14. 尊重「減少動態效果」的系統設定 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .fx-reveal{opacity:1!important;transform:none!important}
+}

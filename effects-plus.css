@@ -1,0 +1,92 @@
+/* ==========================================================
+   effects-plus.css —— 進階美編與功能樣式（只追加、不改動原有 CSS）
+   ========================================================== */
+/* 質感細節：選取色、捲軸、字距、背景 */
+::selection{background:#A89048;color:#fff}
+html{scrollbar-color:#A89048 #0A2733}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0A2733}
+::-webkit-scrollbar-thumb{background:linear-gradient(#A89048,#F96DD6);border-radius:8px;border:2px solid #0A2733}
+body{letter-spacing:.02em;background-image:radial-gradient(circle at 15% 0%,rgba(168,144,72,.10),transparent 38%),radial-gradient(circle at 90% 20%,rgba(105,219,153,.10),transparent 35%);background-attachment:fixed;transition:background-color .4s ease,color .4s ease}
+.container-fluid h1{letter-spacing:.06em;text-shadow:0 2px 10px rgba(0,0,0,.12)}
+
+/* 輪播：下方漸層讓說明文字更清楚 */
+.carousel-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.carousel-caption{z-index:10;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+
+/* 卡片：滑鼠光暈 */
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.30),transparent 62%)}
+.card:hover::after{opacity:1}
+
+/* 麵包屑與閱讀時間 */
+.fx-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 4px;font-size:.95rem;color:#6b7b83}
+.fx-crumb a{color:#8a7436;text-decoration:none;border-bottom:1px dashed transparent;transition:border-color .25s,color .25s}
+.fx-crumb a:hover{color:#F96DD6;border-bottom-color:#F96DD6}
+.fx-crumb b{color:#3b4a52;font-weight:600}
+.fx-crumb .fx-time{margin-left:auto;font-size:.85rem;background:rgba(168,144,72,.16);color:#7a6830;padding:2px 12px;border-radius:20px}
+
+/* 首頁：數字亮點 */
+.fx-stats{display:flex;flex-wrap:wrap;margin:18px 0 8px;border-radius:16px;overflow:hidden;color:#fff;
+  background:linear-gradient(120deg,#0A2733,#0d4a52 55%,#7a4a2a);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.fx-stats div{flex:1 1 180px;text-align:center;padding:22px 10px;border-right:1px solid rgba(255,255,255,.12)}
+.fx-stats div:last-child{border-right:0}
+.fx-stats strong{display:block;font-size:2.4rem;line-height:1.1;color:#E8C874;font-weight:800;letter-spacing:.04em}
+.fx-stats strong small{font-size:1rem;margin-left:4px;color:#fff;font-weight:500}
+.fx-stats span{display:block;margin-top:6px;font-size:.95rem;opacity:.9}
+
+/* 上一頁／下一頁 */
+.fx-pager{flex:0 0 100%;max-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 18px}
+.fx-pager a{display:block;padding:14px 20px;border:2px solid #A89048;border-radius:14px;background:#fff;color:#0A2733;text-decoration:none;
+  transition:background-color .3s,color .3s,transform .3s,box-shadow .3s}
+.fx-pager a:hover{background:#0A2733;color:#E8C874;transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.fx-pager small{display:block;opacity:.7;font-size:.8rem;letter-spacing:.1em}
+.fx-pager b{font-size:1.05rem}
+.fx-pager .fx-next{text-align:right;grid-column:2}
+.fx-pager .fx-prev{grid-column:1}
+
+/* 站內搜尋 */
+#fxSearch{position:fixed;inset:0;z-index:3500;background:rgba(5,14,18,.82);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;
+  padding:9vh 16px 16px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+#fxSearch.fx-open{opacity:1;pointer-events:auto}
+#fxSearch .fx-panel{width:min(680px,100%);background:#0f2128;border:2px solid #A89048;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);
+  transform:translateY(-14px);transition:transform .25s ease;overflow:hidden}
+#fxSearch.fx-open .fx-panel{transform:none}
+#fxSearch input{width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:1.25rem;padding:18px 22px;border-bottom:1px solid #2c4651}
+#fxSearch input::placeholder{color:#7f97a1}
+#fxSearch ul{list-style:none;margin:0;padding:6px;max-height:55vh;overflow:auto}
+#fxSearch li a{display:block;padding:11px 16px;border-radius:10px;color:#dbe6ea;text-decoration:none}
+#fxSearch li a:hover,#fxSearch li a.fx-on{background:#1c3a46}
+#fxSearch li b{color:#E8C874;font-size:1.05rem}
+#fxSearch li em{font-style:normal;font-size:.75rem;margin-left:8px;padding:1px 9px;border-radius:12px;background:#A89048;color:#0A2733}
+#fxSearch li p{margin:4px 0 0;font-size:.9rem;line-height:1.5;color:#9fb4bd}
+#fxSearch mark{background:#F96DD6;color:#fff;padding:0 2px;border-radius:3px}
+#fxSearch .fx-hint{padding:14px 22px;color:#7f97a1;font-size:.9rem}
+
+/* 夜間模式 */
+html.fx-dark body{background-color:#0d171c;color:#d9e2e6;background-image:radial-gradient(circle at 15% 0%,rgba(168,144,72,.12),transparent 40%)}
+html.fx-dark .accordion-item{background:#14262e;border-color:#2a4450}
+html.fx-dark .accordion-button{background:#14262e;color:#e6eef1}
+html.fx-dark .accordion-button:not(.collapsed){background:#1b3540;color:#fff;box-shadow:none}
+html.fx-dark .accordion-button::after{filter:invert(1) brightness(2)}
+html.fx-dark .accordion-body{background:#14262e;color:#d9e2e6}
+html.fx-dark .container .row .row:has(>.col-xxl-2){background-color:#1c3a33;color:#c7b8ff}
+html.fx-dark .col-xxl-10{color:#c7b8ff}
+html.fx-dark .fx-crumb{color:#8fa4ad}
+html.fx-dark .fx-crumb b{color:#e6eef1}
+html.fx-dark .fx-crumb a{color:#E8C874}
+html.fx-dark .fx-pager a{background:#14262e;color:#e6eef1}
+html.fx-dark .fx-pager a:hover{background:#A89048;color:#0A2733}
+html.fx-dark .container-fluid h1{text-shadow:0 2px 14px rgba(105,219,153,.25)}
+
+/* 列印：只印內文 */
+@media print{
+  .navbar,.carousel,#fxTools,#fxProgress,#fxSearch,#fxLightbox,.fx-pager,.fx-stats{display:none!important}
+  body{animation:none!important;background:#fff!important;color:#000!important}
+  .accordion-collapse{display:block!important;height:auto!important;visibility:visible!important}
+  .fx-reveal{opacity:1!important;transform:none!important}
+  .card,.row:has(>.col-xxl-2){box-shadow:none!important;break-inside:avoid}
+}
+@media (max-width:576px){.fx-pager{grid-template-columns:1fr}.fx-pager .fx-next,.fx-pager .fx-prev{grid-column:1;text-align:left}.fx-crumb .fx-time{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.fx-stats strong{transition:none}}
