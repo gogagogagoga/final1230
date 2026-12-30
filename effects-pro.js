@@ -11,7 +11,7 @@
   if (!reduce && ss('fxSplash') !== '1' && /^(index\.html?)?$/i.test(file)) {
     ss('fxSplash', '1');
     var sp = d.createElement('div'); sp.id = 'fxSplash';
-    sp.innerHTML = '<img src="images/logo.png" alt="林口家鄉導覽"><i></i><p>歡迎來到林口</p>';
+    sp.innerHTML = '<img src="logo.png" alt="林口家鄉導覽"><i></i><p>歡迎來到林口</p>';
     (d.body || d.documentElement).appendChild(sp);
     var hide = function () { sp.classList.add('fx-hide'); setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 800); };
     window.addEventListener('load', function () { setTimeout(hide, 900); });

@@ -13,7 +13,7 @@
 .fx-game h2{font-size:1.5rem;font-weight:800;color:var(--c-earth,#B5522D)}
 .fx-game-close{position:absolute;top:10px;right:14px;border:0;background:none;color:inherit;font-size:1.2rem;cursor:pointer}
 .fx-game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.fx-game-grid button{aspect-ratio:1;border:2px solid var(--c-orange,#E8913A);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:var(--c-blue,#1F3A5F) url(../images/favicon.svg) center/45% no-repeat}
+.fx-game-grid button{aspect-ratio:1;border:2px solid var(--c-orange,#E8913A);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:var(--c-blue,#1F3A5F) url(favicon.svg) center/45% no-repeat}
 .fx-game-grid img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.7);transition:opacity .25s,transform .25s}
 .fx-game-grid button.up img{opacity:1;transform:none}
 

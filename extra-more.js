@@ -51,7 +51,7 @@
     }
 
     function play() {
-      var pics = [].map.call(d.querySelectorAll('img[src*="images/gallery-"]'), function (i) {
+      var pics = [].map.call(d.querySelectorAll('img[src*="gallery-"]'), function (i) {
         var c = i.closest('.card'), t = c && c.querySelector('.card-title');
         return { src: i.getAttribute('src'), name: t ? t.textContent.trim() : '照片' };
       }).filter(function (p, n, a) { return a.findIndex(function (q) { return q.src === p.src; }) === n; });
@@ -116,7 +116,7 @@
     /* 相簿幻燈片 */
     var bar = d.querySelector('.fx-actions');
     if (file !== 'gallery.html' || !bar) return;
-    var pics = [].map.call(d.querySelectorAll('.card img[src*="images/gallery-"]'), function (i) {
+    var pics = [].map.call(d.querySelectorAll('.card img[src*="gallery-"]'), function (i) {
       var t = i.closest('.card').querySelector('.card-title'); return { src: i.getAttribute('src'), name: t ? t.textContent.trim() : '' };
     });
     if (pics.length < 2) return;
